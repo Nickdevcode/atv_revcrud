@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo de Filmes</title>
+    <meta name="description" content="CRUD de filmes feito com Node, Express e MySQL." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+      <symbol id="icone-filme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="18" rx="2" /><path d="M7 3v18M17 3v18M2 9h5M2 15h5M17 9h5M17 15h5" />
+      </symbol>
+      <symbol id="icone-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="icone-lapis" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+      </symbol>
+      <symbol id="icone-lixeira" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6M10 11v6M14 11v6" />
+      </symbol>
+      <symbol id="icone-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+      </symbol>
+      <symbol id="icone-etiqueta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.2" />
+      </symbol>
+      <symbol id="icone-certo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m20 6-11 11-5-5" />
+      </symbol>
+      <symbol id="icone-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16.5v.01" />
+      </symbol>
+    </svg>
+
+    <header class="cabecalho">
+      <div class="cabecalho__interno">
+        <span class="cabecalho__logo" aria-hidden="true">
+          <svg class="icone"><use href="#icone-filme" /></svg>
+        </span>
+        <div>
+          <h1 class="cabecalho__titulo">Catálogo de Filmes</h1>
+          <p class="cabecalho__subtitulo">Atividade 1 &middot; Revisão de backend &middot; Nicolas Carvalho</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="pagina">
+      <aside class="painel">
+        <form id="formulario" class="formulario" novalidate>
+          <h2 class="painel__titulo" id="titulo-formulario">Adicionar filme</h2>
+
+          <input type="hidden" id="id-filme" />
+
+          <div class="campo">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" maxlength="150" placeholder="Ex.: De Volta para o Futuro" required />
+          </div>
+
+          <div class="campo">
+            <label for="genero">Gênero</label>
+            <input type="text" id="genero" maxlength="60" placeholder="Ex.: Ficção Científica" required list="generos" />
+            <datalist id="generos">
+              <option value="Ação"></option>
+              <option value="Animação"></option>
+              <option value="Aventura"></option>
+              <option value="Comédia"></option>
+              <option value="Crime"></option>
+              <option value="Documentário"></option>
+              <option value="Drama"></option>
+              <option value="Fantasia"></option>
+              <option value="Ficção Científica"></option>
+              <option value="Romance"></option>
+              <option value="Suspense"></option>
+              <option value="Terror"></option>
+            </datalist>
+          </div>
+
+          <div class="campos-lado-a-lado">
+            <div class="campo">
+              <label for="duracao">Duração (min)</label>
+              <input type="number" id="duracao" min="1" max="999" placeholder="120" required />
+            </div>
+
+            <div class="campo">
+              <label for="classificacao">Classificação</label>
+              <select id="classificacao" required>
+                <option value="Livre">Livre</option>
+                <option value="10">10 anos</option>
+                <option value="12">12 anos</option>
+                <option value="14">14 anos</option>
+                <option value="16">16 anos</option>
+                <option value="18">18 anos</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="erro-formulario" class="formulario__erro" role="alert" hidden></p>
+
+          <div class="formulario__acoes">
+            <button type="submit" class="botao botao--principal" id="botao-enviar">
+              <svg class="icone" aria-hidden="true"><use href="#icone-mais" /></svg>
+              <span id="texto-botao-enviar">Adicionar</span>
+            </button>
+            <button type="button" class="botao botao--vazado" id="botao-cancelar" hidden>Cancelar</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="lista">
+        <div class="lista__topo">
+          <h2 class="lista__titulo">Filmes cadastrados</h2>
+          <span class="contagem" id="contagem-filmes">0</span>
+        </div>
+
+        <p class="estado" id="mensagem-estado">Carregando filmes...</p>
+        <div class="grade" id="grade-filmes"></div>
+      </section>
+    </main>
+
+    <dialog class="dialogo" id="dialogo-apagar">
+      <h2 class="dialogo__titulo">Apagar filme</h2>
+      <p class="dialogo__texto">
+        Tem certeza que quer apagar <strong id="alvo-apagar"></strong>? Essa ação não pode ser desfeita.
+      </p>
+      <div class="dialogo__acoes">
+        <button type="button" class="botao botao--vazado" id="cancelar-apagar">Cancelar</button>
+        <button type="button" class="botao botao--perigo" id="confirmar-apagar">
+          <svg class="icone" aria-hidden="true"><use href="#icone-lixeira" /></svg>
+          Apagar
+        </button>
+      </div>
+    </dialog>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite" hidden>
+      <svg class="icone" id="icone-aviso" aria-hidden="true"><use href="#icone-certo" /></svg>
+      <span id="texto-aviso"></span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

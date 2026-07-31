@@ -1,0 +1,46 @@
+@url = http://localhost:3000/api/filmes
+
+### Mostrar todos os filmes cadastrados
+GET {{url}}
+
+### Mostrar um filme pelo id
+GET {{url}}/1
+
+### Adicionar um novo filme
+POST {{url}}
+Content-Type: application/json
+
+{
+  "title": "De Volta para o Futuro",
+  "genre": "Ficção Científica",
+  "duration": 116,
+  "age_rating": "10"
+}
+
+### Editar as informações de um filme
+PUT {{url}}/1
+Content-Type: application/json
+
+{
+  "title": "De Volta para o Futuro II",
+  "genre": "Ficção Científica",
+  "duration": 108,
+  "age_rating": "10"
+}
+
+### Apagar um filme
+DELETE {{url}}/1
+
+### Enviando dados inválidos (retorna 400)
+POST {{url}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "genre": "Drama",
+  "duration": -5,
+  "age_rating": "99"
+}
+
+### Buscando um filme que não existe (retorna 404)
+GET {{url}}/999999
